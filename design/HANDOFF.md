@@ -190,6 +190,20 @@ streamlit run app.py
 The starter is intentionally close to the prototype but uses native Streamlit widgets; treat the
 HTML reference as the visual target and refine styling (pills, ring gauge, heartbeat) as desired.
 
+### Dark mode + 3D beating heart  (`app_dark.py`)
+A second app is included: `app_dark.py` + `heart.py`. It's the dark-themed variant with a live
+**3D anatomical heart** (Three.js, embedded via `st.components.v1.html`) that beats faster and
+glows green → amber → red as the predicted risk rises. Run it with:
+```
+streamlit run app_dark.py
+```
+- `heart.py` exposes `heart_html(prob, height)` — it returns a self-contained Three.js snippet
+  whose beat rate and emissive color are driven by the probability passed in from Python.
+  On every Streamlit rerun (any input change) the component is re-rendered with the new `prob`.
+- Three.js loads from CDN (`cdnjs … three.js/r128`), so this page needs internet access. To run
+  fully offline, vendor `three.min.js` locally and point the `<script src>` in `heart.py` at it.
+- Both apps share the same `model.py` (data, feature engineering, trained models) — no duplication.
+
 ## Suggested Streamlit structure
 ```
 app.py                 # UI: sidebar, Predictor page, Dashboard page
